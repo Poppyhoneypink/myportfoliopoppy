@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bussaba Portfolio</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#eef4fb;
+  color:#16324f;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* TOP BAR */
+
+.top-bar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:4px;
+  background:linear-gradient(to right,#60a5fa,#2563eb);
+  z-index:9999;
+}
+
+/* BACKGROUND FLOAT */
+
+.bg-animation span{
+  position:fixed;
+  bottom:-50px;
+  width:20px;
+  height:20px;
+  background:rgba(37,99,235,0.12);
+  border-radius:50%;
+  animation:float 15s linear infinite;
+  z-index:-1;
+}
+
+.bg-animation span:nth-child(1){
+  left:10%;
+  width:25px;
+  height:25px;
+}
+
+.bg-animation span:nth-child(2){
+  left:30%;
+  animation-delay:2s;
+}
+
+.bg-animation span:nth-child(3){
+  left:50%;
+  width:40px;
+  height:40px;
+  animation-delay:4s;
+}
+
+.bg-animation span:nth-child(4){
+  left:70%;
+  animation-delay:6s;
+}
+
+.bg-animation span:nth-child(5){
+  left:90%;
+  width:30px;
+  height:30px;
+  animation-delay:8s;
+}
+
+@keyframes float{
+
+  0%{
+    transform:translateY(0) rotate(0deg);
+    opacity:0;
+  }
+
+  50%{
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(-120vh) rotate(360deg);
+    opacity:0;
+  }
+
+}
+
+/* NAVBAR */
+
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:white;
+  padding:18px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+  z-index:1000;
+}
+
+nav h2{
+  color:#2563eb;
+}
+
+nav ul{
+  display:flex;
+  gap:25px;
+  list-style:none;
+}
+
+nav a{
+  text-decoration:none;
+  color:#16324f;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#2563eb;
+}
+
+/* HERO */
+
+.hero{
+  height:100vh;
+  background:linear-gradient(135deg,#1d4e89,#2563eb);
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero-content h1{
+  font-size:70px;
+  text-shadow:0 0 20px rgba(255,255,255,0.3);
+}
+
+.typing{
+  width:fit-content;
+  margin:auto;
+  overflow:hidden;
+  white-space:nowrap;
+  border-right:3px solid white;
+
+  animation:
+    typing 3s steps(30,end),
+    blink .8s infinite;
+}
+
+@keyframes typing{
+  from{
+    width:0;
+  }
+
+  to{
+    width:100%;
+  }
+}
+
+@keyframes blink{
+  50%{
+    border-color:transparent;
+  }
+}
+
+.hero-content p{
+  margin-top:25px;
+  max-width:700px;
+  font-size:18px;
+}
+
+.hero-btn{
+  margin-top:40px;
+}
+
+.hero-btn a{
+  text-decoration:none;
+  background:white;
+  color:#2563eb;
+  padding:14px 32px;
+  border-radius:40px;
+  font-weight:bold;
+  transition:0.3s;
+  animation:floatBtn 2s ease-in-out infinite;
+}
+
+.hero-btn a:hover{
+  background:#dbeafe;
+}
+
+@keyframes floatBtn{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-5px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+
+}
+
+/* SECTION */
+
+.container{
+  width:90%;
+  max-width:1100px;
+  margin:auto;
+  padding:90px 0;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.section-title h1{
+  font-size:42px;
+  color:#2563eb;
+}
+
+.section-title p{
+  margin-top:10px;
+  color:#5b6b7c;
+}
+
+/* CARD */
+
+.card{
+  background:white;
+  padding:35px;
+  border-radius:22px;
+  margin-bottom:30px;
+  box-shadow:0 5px 18px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 10px 30px rgba(37,99,235,0.25);
+}
+
+.card h2{
+  color:#2563eb;
+  margin-bottom:18px;
+}
+
+/* INFO GRID */
+
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.info-box{
+  background:#f4f8ff;
+  padding:20px;
+  border-radius:15px;
+}
+
+.info-box strong{
+  color:#2563eb;
+}
+
+/* SKILLS */
+
+.skills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.skill{
+  background:#dbeafe;
+  padding:12px 20px;
+  border-radius:40px;
+  font-weight:bold;
+  color:#1d4e89;
+}
+
+/* TIMELINE */
+
+.timeline{
+  border-left:4px solid #2563eb;
+  padding-left:25px;
+}
+
+.timeline-item{
+  margin-bottom:30px;
+}
+
+.timeline-item h3{
+  color:#2563eb;
+}
+
+/* PROJECT */
+
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+
+.project{
+  background:#f7fbff;
+  padding:25px;
+  border-radius:18px;
+}
+
+/* FOOTER */
+
+footer{
+  background:#16324f;
+  color:white;
+  text-align:center;
+  padding:40px 20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+  nav{
+    flex-direction:column;
+    gap:15px;
+  }
+
+  nav ul{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .hero-content h1{
+    font-size:45px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="top-bar"></div>
+
+<div class="bg-animation">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<!-- NAVBAR -->
+
+<nav>
+
+  <h2>Bussaba</h2>
+
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#goal">Goals</a></li>
+  </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+  <h1>Bussaba Puttakun</h1>
+
+  <h3 class="typing">
+    Student Portfolio Website
+  </h3>
+
+  <p>
+    A motivated university student who is passionate about
+    business management, logistics systems,
+    creativity, and modern digital technology.
+  </p>
+
+  <div class="hero-btn">
+    <a href="#about">Explore More</a>
+  </div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="container">
+
+<div class="section-title">
+  <h1>About Me</h1>
+  <p>Personal information and introduction</p>
+</div>
+
+<div class="card">
+
+<div class="info-grid">
+
+  <div class="info-box">
+    <strong>Full Name</strong>
+    <p>นางสาวบุษบา พุทธคุณ</p>
+  </div>
+
+  <div class="info-box">
+    <strong>Student ID</strong>
+    <p>6650100072</p>
+  </div>
+
+  <div class="info-box">
+    <strong>Age</strong>
+    <p>22 Years Old</p>
+  </div>
+
+  <div class="info-box">
+    <strong>Major</strong>
+    <p>Logistics and Supply Chain Management</p>
+  </div>
+
+  <div class="info-box">
+    <strong>Email</strong>
+    <p>bussaba.student@email.com</p>
+  </div>
+
+  <div class="info-box">
+    <strong>Location</strong>
+    <p>Bangkok, Thailand</p>
+  </div>
+
+</div>
+
+<br>
+
+<p>
+  I am a university student with strong interests in logistics,
+  digital business, and creative problem-solving.
+  I enjoy learning modern technology and applying innovative ideas
+  to improve efficiency and productivity.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<div class="container">
+
+<div class="section-title">
+  <h1>Skills</h1>
+  <p>My professional and personal abilities</p>
+</div>
+
+<div class="card">
+
+<div class="skills">
+
+  <div class="skill">Communication</div>
+  <div class="skill">Leadership</div>
+  <div class="skill">Creative Thinking</div>
+  <div class="skill">Teamwork</div>
+  <div class="skill">Problem Solving</div>
+  <div class="skill">Time Management</div>
+  <div class="skill">Microsoft Office</div>
+  <div class="skill">HTML & CSS</div>
+  <div class="skill">Presentation Skills</div>
+  <div class="skill">Business Planning</div>
+  <div class="skill">Digital Marketing</div>
+  <div class="skill">Logistics Management</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+<div class="container">
+
+<div class="section-title">
+  <h1>Education & Experience</h1>
+  <p>My educational background and activities</p>
+</div>
+
+<div class="card">
+
+<div class="timeline">
+
+<div class="timeline-item">
+  <h3>2022 - Present</h3>
+
+  <p>
+    Currently studying Logistics and Supply Chain Management
+    with interests in business technology and operational systems.
+  </p>
+</div>
+
+<div class="timeline-item">
+  <h3>2024</h3>
+
+  <p>
+    Participated in workshops related to logistics planning,
+    innovation, and business development.
+  </p>
+</div>
+
+<div class="timeline-item">
+  <h3>2025</h3>
+
+  <p>
+    Developed portfolio websites and creative digital projects
+    to improve front-end web design skills.
+  </p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<div class="container">
+
+<div class="section-title">
+  <h1>Projects</h1>
+  <p>Example projects and activities</p>
+</div>
+
+<div class="project-grid">
+
+<div class="project">
+  <h2>Portfolio Website</h2>
+
+  <p>
+    Designed and developed a responsive personal portfolio
+    website using HTML and CSS.
+  </p>
+</div>
+
+<div class="project">
+  <h2>Logistics Research</h2>
+
+  <p>
+    Studied transportation systems and warehouse management
+    to improve operational efficiency.
+  </p>
+</div>
+
+<div class="project">
+  <h2>Creative Business Ideas</h2>
+
+  <p>
+    Explored innovative business concepts focused on solving
+    real-world problems through technology.
+  </p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- HOBBIES -->
+
+<section>
+
+<div class="container">
+
+<div class="section-title">
+  <h1>Hobbies & Interests</h1>
+  <p>Activities that inspire me</p>
+</div>
+
+<div class="card">
+
+<ul>
+  <li>Listening to music and podcasts</li>
+  <li>Learning about online business</li>
+  <li>Watching movies and documentaries</li>
+  <li>Exploring modern technology trends</li>
+  <li>Traveling and discovering new places</li>
+  <li>Creating digital content and designs</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GOAL -->
+
+<section id="goal">
+
+<div class="container">
+
+<div class="section-title">
+  <h1>Career Goal</h1>
+  <p>My future ambition</p>
+</div>
+
+<div class="card">
+
+<p>
+  My goal is to become a successful business professional
+  who can combine creativity, management,
+  and technology to create meaningful innovations for society.
+</p>
+
+<br>
+
+<p>
+  I believe continuous learning, discipline,
+  and creative thinking are the keys to long-term success.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>Bussaba Portfolio</h2>
+
+<p>
+  Thank you for visiting my personal portfolio website
+</p>
+
+<p>
+  © 2026 All Rights Reserved
+</p>
+
+</footer>
+
+</body>
+</html>
